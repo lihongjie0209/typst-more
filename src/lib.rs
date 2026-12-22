@@ -1,6 +1,7 @@
-//! Convert between WordprocessingML documents and standalone Typst projects.
+//! Convert Word DOCX and Markdown to and from Typst.
 mod compiler;
 pub mod docx;
+pub mod markdown;
 mod math;
 mod word;
 

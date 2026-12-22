@@ -5,14 +5,65 @@
 [![docs.rs](https://docs.rs/typst-more/badge.svg)](https://docs.rs/typst-more)
 [MIT](https://github.com/lihongjie0209/typst-more/blob/main/LICENSE)
 
-Convert DOCX files to editable Typst projects and export Word documents directly from a compiled Typst preview.
+Convert Word DOCX and Markdown to editable Typst projects, and export Typst documents to Word or Markdown.
 
 ```toml
 [dependencies]
-typst-more = "0.1"
+typst-more = "0.2"
 ```
 
 将未加密的 Word `.docx` 转为可编辑的 Typst 工程。Rust 直接读取 OOXML，通过 Typst 0.15.1 的库完成排版检查和可选的 PDF 导出。运行时无需安装 Word、Pandoc 或 Typst CLI。
+
+## Markdown 转 Typst
+
+```rust
+use std::collections::BTreeMap;
+use typst_more::markdown::{self, ImageMode};
+
+fn convert_markdown(logo: Vec<u8>) -> anyhow::Result<typst_more::Conversion> {
+    let input = "# 报告\n\n![标志](img/logo.png)\n\n公式 $x^2$";
+    let assets = BTreeMap::from([("img/logo.png".to_owned(), logo)]);
+    markdown::import(input, &assets, ImageMode::Inline)
+}
+```
+
+`import` 返回已通过 Typst 编译检查的 `Conversion`。使用 `source` 获取源码，或用 `save` 写入新目录。默认不生成 PDF。支持标题、强调、删除线、嵌套列表、任务标记、引用、代码、链接、脚注、GFM 表格和常用 LaTeX 数学公式。公式通过 MiTeX 转换，不展开自定义宏。仅选择性处理 HTML 图片、换行和注释。
+
+图片可使用相对路径或 Base64 Data URL。两种输出模式按内容去重。
+
+- `ImageMode::Inline` 将图片字节写入 Typst 源码，返回的 `assets` 为空。大型位图会显著增加源码体积和编译内存。
+- `ImageMode::Separate` 生成 `assets/image-1.png` 等相对路径，图片字节放入返回的 `assets`。
+
+导入器只读取调用方提供的资源。缺失图片会保留为文字并记录警告，损坏的内嵌数据会返回错误。请检查 `warnings`。运行 `bash tools/verify-markdown.sh` 可下载固定版本的 [Rust Book](https://github.com/rust-lang/book/tree/c976903459e37407cfa6964530ea3469957b3549/src) 并检查 112 份文档的编译结果和 28 张插图的字节内容。
+
+## Typst 转 Markdown
+
+使用当前源码的 Rust 库接口导出单文件 Markdown。示例中的 `logo.png` 由调用方提供。
+
+```rust
+use std::collections::BTreeMap;
+use typst_more::markdown::{self, ImageMode};
+
+fn build(logo: Vec<u8>) -> anyhow::Result<String> {
+    let source = r#"= 报告
+#image("logo.png", alt: "标志")"#;
+    let assets = BTreeMap::from([("logo.png".to_owned(), logo)]);
+    let result = markdown::export(source, &assets, ImageMode::Inline)?;
+    assert!(result.assets.is_empty());
+    Ok(result.markdown)
+}
+```
+
+| 图片模式 | Markdown 中的引用 | 返回的 `assets` |
+|---|---|---|
+| `ImageMode::Inline` | `![标志](data:image/png;base64,...)` | 空 |
+| `ImageMode::Separate` | `![标志](assets/image-1.png)` | 相对路径到图片字节的映射，重复图片只存一次 |
+
+部分 Markdown 阅读器会过滤 data URL，可改用独立文件模式。导出器不会下载远程图片，内嵌模式遇到外部图片引用时返回错误。图片采用 Typst HTML 目标产生的 Web 格式，可能与原始输入文件格式不同。
+
+编辑器可传入已有的 `typst_html::HtmlDocument`，调用 `markdown::export_document(&doc, ImageMode::Inline)?`，无需重新编译。此接口只能读取 HTML 树中保留的内容。源码入口会添加 `#show place: it => it.body`，将浮动图片保留在正文锚点。编辑器自行编译 HTML 目标时也可使用该规则。
+
+支持标题、强调、删除线、列表、代码、链接、脚注、GFM 表格和常用 LaTeX 公式。表格首行作为表头，合并单元格以空格位补齐。分页、页眉页脚等版面信息不保留，复杂公式可能近似转换。检查 `result.warnings` 获取 Typst 编译及转换提示。
 
 ## Typst 转 Word
 

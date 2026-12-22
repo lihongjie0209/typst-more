@@ -1,14 +1,14 @@
 [package]
 name = "typst-more"
-version = "0.1.1"
+version = "0.2.0"
 edition = "2024"
 rust-version = "1.92"
-description = "Convert Word DOCX files to Typst projects and export editable DOCX from compiled Typst documents."
+description = "Convert Word DOCX and Markdown to editable Typst projects and export Typst documents to DOCX or Markdown."
 license = "MIT"
 repository = "https://github.com/lihongjie0209/typst-more"
 documentation = "https://docs.rs/typst-more"
 readme = "README.md"
-keywords = ["docx", "typst", "word", "ooxml", "conversion"]
+keywords = ["docx", "typst", "word", "ooxml", "markdown"]
 categories = ["text-processing", "rendering"]
 include = ["src/**", "Cargo.toml", "Cargo.lock", "README.md", "LICENSE"]
 
@@ -19,6 +19,13 @@ zip = { version = "2.4", default-features = false, features = ["deflate"] }
 typst = "=0.15.1"
 typst-pdf = "=0.15.1"
 typst-layout = "=0.15.1"
+typst-html = "=0.15.1"
+typst-svg = "=0.15.1"
+base64 = "0.22"
+unicode-normalization = "0.1"
+pulldown-cmark = { version = "0.13", default-features = false }
+mitex = "0.2.4"
+percent-encoding = "2"
 typst-assets = { version = "=0.15.1", features = ["fonts"] }
 clap = { version = "4", features = ["derive"] }
 fontdb = "0.23"

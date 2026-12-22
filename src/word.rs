@@ -46,28 +46,7 @@ fn number(n: Node, key: &str) -> Option<u32> {
     attr(n, key)?.parse().ok()
 }
 
-fn quoted(s: &str) -> String {
-    format!(
-        "\"{}\"",
-        s.replace('\\', "\\\\")
-            .replace('"', "\\\"")
-            .replace('\n', "\\n")
-            .replace('\r', "\\r")
-            .replace('\t', "\\t")
-    )
-}
-
-fn literal(s: &str) -> String {
-    if s.chars()
-        .any(|c| c.is_ascii_punctuation() || c.is_control())
-        || s.trim() != s
-        || s.contains("  ")
-    {
-        format!("#text({})", quoted(s))
-    } else {
-        s.to_string()
-    }
-}
+use crate::compiler::{literal, quoted};
 
 #[derive(Default, Clone)]
 struct Style {

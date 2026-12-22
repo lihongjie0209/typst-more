@@ -128,15 +128,37 @@ pub(crate) fn layout(
     assets: &BTreeMap<String, Vec<u8>>,
     warnings: &mut Vec<String>,
 ) -> Result<(PagedDocument, Source)> {
+    compile_project(source, assets, warnings, Library::default())
+}
+
+pub(crate) fn html(
+    source: &str,
+    assets: &BTreeMap<String, Vec<u8>>,
+    warnings: &mut Vec<String>,
+) -> Result<typst_html::HtmlDocument> {
+    let library = Library::builder()
+        .with_features([typst::Feature::Html].into_iter().collect())
+        .build();
+    // HTML drops placed content. Keep floating images at their text anchor.
+    let source = &format!("#show place: it => it.body\n{source}");
+    compile_project(source, assets, warnings, library).map(|(doc, _)| doc)
+}
+
+fn compile_project<T: typst::foundations::Output>(
+    source: &str,
+    assets: &BTreeMap<String, Vec<u8>>,
+    warnings: &mut Vec<String>,
+    library: Library,
+) -> Result<(T, Source)> {
     let project = Project {
-        library: LazyHash::new(Library::default()),
+        library: LazyHash::new(library),
         source: self::source(source)?,
         files: assets
             .iter()
             .map(|(path, data)| (path.clone(), Bytes::new(data.clone())))
             .collect(),
     };
-    let result = typst::compile::<PagedDocument>(&project);
+    let result = typst::compile::<T>(&project);
     warnings.extend(result.warnings.iter().map(message));
     let document = result.output.map_err(|errors| {
         anyhow!(
@@ -145,4 +167,27 @@ pub(crate) fn layout(
         )
     })?;
     Ok((document, project.source))
+}
+
+pub(crate) fn quoted(s: &str) -> String {
+    format!(
+        "\"{}\"",
+        s.replace('\\', "\\\\")
+            .replace('"', "\\\"")
+            .replace('\n', "\\n")
+            .replace('\r', "\\r")
+            .replace('\t', "\\t")
+    )
+}
+
+pub(crate) fn literal(s: &str) -> String {
+    if s.chars()
+        .any(|c| c.is_ascii_punctuation() || c.is_control())
+        || s.trim() != s
+        || s.contains("  ")
+    {
+        format!("#text({})", quoted(s))
+    } else {
+        s.to_string()
+    }
 }
