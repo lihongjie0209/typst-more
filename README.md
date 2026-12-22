@@ -9,7 +9,7 @@ Convert Word DOCX and Markdown to editable Typst projects, and export Typst docu
 
 ```toml
 [dependencies]
-typst-more = "0.2"
+typst-more = "0.3"
 ```
 
 将未加密的 Word `.docx` 转为可编辑的 Typst 工程。Rust 直接读取 OOXML，通过 Typst 0.15.1 的库完成排版检查和可选的 PDF 导出。运行时无需安装 Word、Pandoc 或 Typst CLI。
@@ -61,13 +61,17 @@ fn build(logo: Vec<u8>) -> anyhow::Result<String> {
 
 部分 Markdown 阅读器会过滤 data URL，可改用独立文件模式。导出器不会下载远程图片，内嵌模式遇到外部图片引用时返回错误。图片采用 Typst HTML 目标产生的 Web 格式，可能与原始输入文件格式不同。
 
-编辑器可传入已有的 `typst_html::HtmlDocument`，调用 `markdown::export_document(&doc, ImageMode::Inline)?`，无需重新编译。此接口只能读取 HTML 树中保留的内容。源码入口会添加 `#show place: it => it.body`，将浮动图片保留在正文锚点。编辑器自行编译 HTML 目标时也可使用该规则。
+编辑器可传入已有的 `typst_html::HtmlDocument`，调用 `markdown::export_document(&doc, ImageMode::Inline)?`，无需重新编译。此接口只能读取 HTML 树中保留的内容。源码入口自动添加绘图规则，保留曲线、圆形、多边形和常见定位组合图。编辑器自行编译 HTML 目标时，可在入口源码前加上 `markdown::DRAWING_RULES`。如果 HTML 编译已经丢弃图形，导出阶段无法恢复。
+
+绘图会生成独立 SVG 或内嵌 SVG Data URL。使用 `#html.frame[...]` 可显式指定一组内容作为一张图导出。需要导入 CeTZ 等外部包时，请由具备包解析能力的编辑器编译，再传入已编译的文档。
 
 支持标题、强调、删除线、列表、代码、链接、脚注、GFM 表格和常用 LaTeX 公式。表格首行作为表头，合并单元格以空格位补齐。分页、页眉页脚等版面信息不保留，复杂公式可能近似转换。检查 `result.warnings` 获取 Typst 编译及转换提示。
 
 ## Typst 转 Word
 
 编辑器已有编译好的 `PagedDocument` 时，可直接调用 `typst_more::docx::export_document(&doc, source.clone())?`。请传入编译该预览时的入口 `Source`，保留其 FileId 和语法树。此接口直接遍历排版结果，无需重新编译或读取项目文件。见 [编辑器接入说明](https://github.com/lihongjie0209/typst-more/blob/main/docs/reverse.md#编辑器接入)。
+
+贝塞尔曲线、复杂形状、原始 SVG 图片及可识别的组合图写入 DOCX 的 SVG 图片，并附带透明 PNG 供旧阅读器显示。组合图中的定位标签随图移动，不能单独编辑。普通正文和简单直线、矩形仍使用 Word 对象。可用 [曲线样例](https://github.com/lihongjie0209/typst-more/blob/v0.3.0/tests/fixtures/vector.typ) 验证虚线、渐变、透明度、裁剪和旋转。
 
 支持原生嵌套表格、连续表头重复、跨页表格及单元格内的简单列表。参见 [57 份表格样本的结构与文字验收](https://github.com/lihongjie0209/typst-more/blob/main/docs/table-results.csv)。
 

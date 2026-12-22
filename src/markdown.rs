@@ -8,6 +8,10 @@ use base64::{Engine, engine::general_purpose::STANDARD};
 use std::collections::BTreeMap;
 use typst_html::{HtmlAttr, HtmlDocument, HtmlElement, HtmlNode, attr, tag};
 
+/// Prepend to the entry source before compiling an editor's HTML target to
+/// retain drawings as frames. The standalone [`export`] does this automatically.
+pub const DRAWING_RULES: &str = include_str!("markdown/drawings.typ");
+
 /// How to include image data in the output.
 #[derive(Clone, Copy, Debug, Default, PartialEq, Eq)]
 pub enum ImageMode {
@@ -184,19 +188,19 @@ impl Writer {
                 HtmlNode::Text(t, _) => escape(t),
                 HtmlNode::Element(el) => self.element(el)?,
                 HtmlNode::Frame(f) => {
-                    let page = typst_layout::Page {
-                        frame: f.inner.clone(),
-                        bleed: Default::default(),
-                        fill: typst::foundations::Smart::Custom(None),
-                        numbering: None,
-                        supplement: typst::foundations::Content::empty(),
-                        number: 1,
-                    };
-                    let svg = typst_svg::svg(&page, &Default::default());
-                    self.image(
+                    let svg = crate::vector::html_svg(&f.inner);
+                    let image = self.image(
                         &format!("data:image/svg+xml;base64,{}", STANDARD.encode(svg)),
                         "",
-                    )?
+                    )?;
+                    if f.css
+                        .iter()
+                        .any(|p| p.name == "display" && p.value == "block")
+                    {
+                        block(&image)
+                    } else {
+                        image
+                    }
                 }
             };
             if result.ends_with("\n\n") {
@@ -450,5 +454,19 @@ mod tests {
         );
         assert!(md.contains("  - nested"), "{md}");
         assert!(md.contains("1. first\n2. second"), "{md}");
+    }
+
+    #[test]
+    fn separate_drawing_blocks_do_not_run_together() {
+        let out = export(
+            "#circle(radius:5pt)\n\n#rect(width:8pt,height:6pt)",
+            &Default::default(),
+            ImageMode::Separate,
+        )
+        .unwrap();
+        assert_eq!(
+            out.markdown,
+            "![](assets/image-1.svg)\n\n![](assets/image-2.svg)\n"
+        );
     }
 }

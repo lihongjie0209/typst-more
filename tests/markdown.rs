@@ -249,3 +249,63 @@ fn rust_book_corpus() {
         "{failed:#?}"
     );
 }
+
+#[test]
+fn curves_and_placed_diagrams_stay_vector_in_both_modes() {
+    let source = include_str!("fixtures/vector.typ");
+    let md = export(source, &Default::default(), ImageMode::Separate).unwrap();
+    assert_eq!(md.assets.len(), 2, "{} {:?}", md.markdown, md.warnings);
+    let mut inline = md.markdown.clone();
+    for (path, bytes) in &md.assets {
+        let svg = std::str::from_utf8(bytes).unwrap();
+        assert!(svg.contains("<path"), "{svg}");
+        if svg.contains("linearGradient") {
+            assert!(
+                svg.contains("clipPath")
+                    && svg.contains("transform")
+                    && svg.matches("<path").count() >= 2,
+                "{svg}"
+            );
+        } else {
+            assert!(svg.contains("stroke-dasharray"), "{svg}");
+        }
+        let encoded = base64::Engine::encode(&base64::engine::general_purpose::STANDARD, bytes);
+        inline = inline.replace(path, &format!("data:image/svg+xml;base64,{encoded}"));
+    }
+    let embedded = export(source, &Default::default(), ImageMode::Inline).unwrap();
+    assert!(embedded.assets.is_empty());
+    assert_eq!(embedded.markdown, inline);
+}
+
+#[test]
+fn block_diagram_keeps_placed_label_in_one_svg() {
+    let md = export(
+        include_str!("fixtures/vector-label.typ"),
+        &Default::default(),
+        ImageMode::Separate,
+    )
+    .unwrap();
+    assert_eq!(md.assets.len(), 1, "{:?}", md.warnings);
+    assert!(
+        md.markdown.contains("Before")
+            && md.markdown.contains("After")
+            && !md.markdown.contains("Label")
+    );
+    let svg = std::str::from_utf8(&md.assets["assets/image-1.svg"]).unwrap();
+    assert!(svg.contains("<path") && svg.contains("<use"), "{svg}");
+}
+
+#[test]
+fn word_preserves_original_svg_with_a_png_fallback() {
+    let files = BTreeMap::from([("logo.svg".into(), SVG.to_vec())]);
+    let doc = typst_more::docx::export(r#"#image("logo.svg", width:40pt)"#, &files).unwrap();
+    let mut zip = zip::ZipArchive::new(Cursor::new(doc.bytes)).unwrap();
+    let mut bytes = Vec::new();
+    std::io::Read::read_to_end(
+        &mut zip.by_name("word/media/image2.svg").unwrap(),
+        &mut bytes,
+    )
+    .unwrap();
+    assert_eq!(bytes, SVG);
+    assert!(zip.by_name("word/media/image1.png").is_ok());
+}

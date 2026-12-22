@@ -663,3 +663,66 @@ After
     }
     assert!(nums.contains(r#"<w:start w:val="3"/>"#));
 }
+
+#[test]
+fn docx_curves_use_one_drawing_per_diagram_with_fallback() {
+    let doc = export(include_str!("fixtures/vector.typ"), &Default::default()).unwrap();
+    let mut zip = zip::ZipArchive::new(Cursor::new(doc.bytes)).unwrap();
+    let mut read = |path: &str| {
+        let mut data = vec![];
+        zip.by_name(path).unwrap().read_to_end(&mut data).unwrap();
+        data
+    };
+    let xml = String::from_utf8(read("word/document.xml")).unwrap();
+    let tree = roxmltree::Document::parse(&xml).unwrap();
+    assert!(xml.contains("Before") && xml.contains("After"));
+    assert_eq!(
+        tree.descendants()
+            .filter(|n| n.tag_name().name() == "drawing")
+            .count(),
+        2,
+        "{:?}",
+        doc.warnings
+    );
+    let rels = String::from_utf8(read("word/_rels/document.xml.rels")).unwrap();
+    let rels = roxmltree::Document::parse(&rels).unwrap();
+    let types = String::from_utf8(read("[Content_Types].xml")).unwrap();
+    assert!(types.contains("image/svg+xml"));
+    for tag in ["blip", "svgBlip"] {
+        let mut count = 0;
+        for node in tree.descendants().filter(|n| n.tag_name().name() == tag) {
+            let id = node
+                .attributes()
+                .find(|a| a.name() == "embed")
+                .unwrap()
+                .value();
+            let path = rels
+                .descendants()
+                .find(|n| n.attribute("Id") == Some(id))
+                .unwrap()
+                .attribute("Target")
+                .unwrap();
+            let bytes = read(&format!("word/{path}"));
+            if tag == "blip" {
+                assert!(bytes.starts_with(b"\x89PNG\r\n\x1a\n"));
+                assert!(bytes.len() > 100);
+            } else {
+                let svg = String::from_utf8(bytes).unwrap();
+                roxmltree::Document::parse(&svg).unwrap();
+                assert!(svg.contains("<path"));
+                if count == 0 {
+                    assert!(svg.contains("stroke-dasharray"), "{svg}");
+                } else {
+                    assert!(
+                        svg.contains("linearGradient")
+                            && svg.contains("clipPath")
+                            && svg.contains("transform"),
+                        "{svg}"
+                    );
+                }
+            }
+            count += 1;
+        }
+        assert_eq!(count, 2);
+    }
+}

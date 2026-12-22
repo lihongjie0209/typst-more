@@ -3,6 +3,7 @@ mod compiler;
 pub mod docx;
 pub mod markdown;
 mod math;
+mod vector;
 mod word;
 
 use anyhow::{Context, Result, ensure};

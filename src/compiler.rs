@@ -139,8 +139,7 @@ pub(crate) fn html(
     let library = Library::builder()
         .with_features([typst::Feature::Html].into_iter().collect())
         .build();
-    // HTML drops placed content. Keep floating images at their text anchor.
-    let source = &format!("#show place: it => it.body\n{source}");
+    let source = &format!("{}{source}", crate::markdown::DRAWING_RULES);
     compile_project(source, assets, warnings, library).map(|(doc, _)| doc)
 }
 

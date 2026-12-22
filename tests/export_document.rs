@@ -134,3 +134,33 @@ Body"#;
     assert!(xml(&genuine, "word/footer1.xml").contains(" PAGE "));
     assert!(!xml(&other, "word/footer1.xml").contains("fldSimple"));
 }
+
+#[test]
+fn child_diagram_keeps_placed_label_in_one_svg() {
+    let (doc, entry) = preview(
+        r#"#include "live.typ""#,
+        include_str!("fixtures/vector-label.typ"),
+    );
+    let out = docx::export_document(&doc, entry).unwrap();
+    let body = xml(&out, "word/document.xml");
+    assert!(body.contains("Before") && body.contains("After"));
+    assert_eq!(body.matches("<asvg:svgBlip ").count(), 1);
+    assert!(!body.contains("Label"));
+    let svg = xml(&out, "word/media/image2.svg");
+    assert!(svg.contains("<path") && svg.contains("<use"), "{svg}");
+}
+
+#[test]
+fn header_svg_and_fallback_have_local_relationships() {
+    let (doc, entry) = preview(
+        "#set page(header: [#circle(radius: 8pt, fill:red)])\nBody",
+        "",
+    );
+    let out = docx::export_document(&doc, entry).unwrap();
+    let header = xml(&out, "word/header1.xml");
+    roxmltree::Document::parse(&header).unwrap();
+    assert!(header.contains("<asvg:svgBlip "));
+    assert!(!xml(&out, "word/document.xml").contains("<asvg:svgBlip "));
+    let rels = xml(&out, "word/_rels/header1.xml.rels");
+    assert!(rels.contains("media/image1.png") && rels.contains("media/image2.svg"));
+}

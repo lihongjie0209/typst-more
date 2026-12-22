@@ -1,4 +1,5 @@
 //! Export final Typst page frames as editable WordprocessingML.
+mod drawing;
 mod equation;
 mod flow;
 mod native;
@@ -82,7 +83,7 @@ impl Package {
         runs: &mut Vec<Run<'a>>,
         art: &mut String,
         tags: &mut Structure,
-    ) {
+    ) -> Result<()> {
         for (pos, item) in frame.items() {
             if let Some(skip) = tags.skip {
                 if matches!(item, FrameItem::Tag(typst::introspection::Tag::End(id,..)) if *id==skip)
@@ -93,12 +94,19 @@ impl Package {
             }
             let p = pos.transform(ts);
             let (x, y) = (p.x.to_pt(), p.y.to_pt());
+            if tags.equation.is_none()
+                && !self.native.separator()
+                && let Some((offset, page)) = crate::vector::word_page(item, ts)
+            {
+                self.vector_picture(p + offset, page, art)?;
+                continue;
+            }
             match item {
                 FrameItem::Group(g) => {
                     let t = ts
                         .pre_concat(Transform::translate(pos.x, pos.y))
                         .pre_concat(g.transform);
-                    self.collect(&g.frame, t, runs, art, tags);
+                    self.collect(&g.frame, t, runs, art, tags)?;
                 }
                 FrameItem::Text(t) if !t.text.is_empty() => runs.push(Run {
                     x,
@@ -149,7 +157,7 @@ impl Package {
                 }
                 FrameItem::Image(image, size, _) => {
                     let ImageKind::Raster(r) = image.kind() else {
-                        self.warnings.push("暂未导出 SVG 或 PDF 图片".into());
+                        self.warnings.push("无法导出 PDF 或零尺寸矢量图".into());
                         continue;
                     };
                     let data = r.data().as_slice();
@@ -163,17 +171,13 @@ impl Package {
                         self.warnings.push("暂未导出此位图格式".into());
                         continue;
                     };
-                    let id = self.images.len() + 1;
-                    self.images
-                        .push((format!("image{id}.{ext}"), data.to_vec()));
+                    let id = self.media(ext, data.to_vec());
                     let (w, h) = (size.x.to_pt(), size.y.to_pt());
                     self.shape_id += 1;
-                    let drawing = if let Some(objects) = self.native.objects() {
-                        objects.images.push_str(&format!(r#"<Relationship Id="rId{id}" Type="{REL}/image" Target="media/image{id}.{ext}"/>"#));
-                        &mut objects.drawing
-                    } else {
-                        &mut *art
-                    };
+                    let drawing = self
+                        .native
+                        .objects()
+                        .map_or(&mut *art, |objects| &mut objects.drawing);
                     drawing.push_str(&format!(r#"<w:r><w:pict><v:rect id="s{}" style="position:absolute;margin-left:{x:.3}pt;margin-top:{y:.3}pt;width:{w:.3}pt;height:{h:.3}pt;mso-position-horizontal-relative:page;mso-position-vertical-relative:page" stroked="f"><v:imagedata r:id="rId{id}"/></v:rect></w:pict></w:r>"#,self.shape_id));
                 }
                 FrameItem::Shape(_, _) if tags.equation.is_some() || self.native.separator() => {
@@ -184,7 +188,7 @@ impl Package {
                         Geometry::Rect(size) => (size.x.to_pt(), size.y.to_pt()),
                         Geometry::Line(to) => (to.x.to_pt(), to.y.to_pt()),
                         _ => {
-                            self.warnings.push("复杂曲线未导出".into());
+                            self.warnings.push("忽略无可见面积的曲线".into());
                             continue;
                         }
                     };
@@ -226,6 +230,7 @@ impl Package {
                 _ => {}
             }
         }
+        Ok(())
     }
 }
 
@@ -270,7 +275,7 @@ fn prepare<'a>(
             &mut runs,
             &mut art,
             &mut tags,
-        );
+        )?;
         *index += 1;
         if !tags.open() {
             break;
@@ -550,7 +555,7 @@ fn write_document(doc: &PagedDocument, source: Source, warnings: Vec<String>) ->
         zip.write_all(data)?;
         Ok(())
     };
-    put("[Content_Types].xml",format!(r#"<Types xmlns="http://schemas.openxmlformats.org/package/2006/content-types"><Default Extension="rels" ContentType="application/vnd.openxmlformats-package.relationships+xml"/><Default Extension="xml" ContentType="application/xml"/><Default Extension="png" ContentType="image/png"/><Default Extension="jpg" ContentType="image/jpeg"/><Default Extension="gif" ContentType="image/gif"/><Override PartName="/word/document.xml" ContentType="application/vnd.openxmlformats-officedocument.wordprocessingml.document.main+xml"/><Override PartName="/word/numbering.xml" ContentType="application/vnd.openxmlformats-officedocument.wordprocessingml.numbering+xml"/><Override PartName="/word/styles.xml" ContentType="application/vnd.openxmlformats-officedocument.wordprocessingml.styles+xml"/>{}</Types>"#,pkg.native.types).as_bytes())?;
+    put("[Content_Types].xml",format!(r#"<Types xmlns="http://schemas.openxmlformats.org/package/2006/content-types"><Default Extension="rels" ContentType="application/vnd.openxmlformats-package.relationships+xml"/><Default Extension="xml" ContentType="application/xml"/><Default Extension="svg" ContentType="image/svg+xml"/><Default Extension="png" ContentType="image/png"/><Default Extension="jpg" ContentType="image/jpeg"/><Default Extension="gif" ContentType="image/gif"/><Override PartName="/word/document.xml" ContentType="application/vnd.openxmlformats-officedocument.wordprocessingml.document.main+xml"/><Override PartName="/word/numbering.xml" ContentType="application/vnd.openxmlformats-officedocument.wordprocessingml.numbering+xml"/><Override PartName="/word/styles.xml" ContentType="application/vnd.openxmlformats-officedocument.wordprocessingml.styles+xml"/>{}</Types>"#,pkg.native.types).as_bytes())?;
     for (name, xml) in pkg.native.files {
         put(&name, xml.as_bytes())?;
     }
