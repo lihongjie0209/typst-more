@@ -12,7 +12,7 @@ permissions:
 
 concurrency:
   group: ci-${{ github.workflow }}-${{ github.ref }}
-  cancel-in-progress: true
+  cancel-in-progress: ${{ github.ref_type != 'tag' }}
 
 jobs:
   rust:
@@ -40,7 +40,7 @@ jobs:
       - name: Test library, editor API and PDF fixtures
         run: bash tools/verify.sh
       - name: Verify crate contents
-        run: cargo package --locked --no-verify
+        run: cargo package --locked
 
   python:
     name: Acceptance tooling
@@ -57,3 +57,37 @@ jobs:
           cache-dependency-path: tools/requirements.txt
       - run: python -m pip install -r tools/requirements.txt
       - run: python -m unittest discover -s tools
+
+  publish:
+    name: Publish to crates.io
+    needs: [rust, python]
+    if: github.repository == 'lihongjie0209/typst-more' && github.event_name == 'push' && startsWith(github.ref, 'refs/tags/v')
+    runs-on: ubuntu-24.04
+    timeout-minutes: 15
+    environment: crates-io
+    permissions:
+      contents: read
+      id-token: write
+    steps:
+      - uses: actions/checkout@v7
+        with:
+          fetch-depth: 0
+          persist-credentials: false
+      - name: Check release commit and version
+        run: |
+          git merge-base --is-ancestor HEAD origin/main || {
+            echo "::error::Release commit must be on main"
+            exit 1
+          }
+          version=$(python3 -c 'import tomllib; print(tomllib.load(open("Cargo.toml", "rb"))["package"]["version"])')
+          if [[ "$GITHUB_REF_NAME" != "v$version" ]]; then
+            echo "::error::Expected tag v$version"
+            exit 1
+          fi
+      - run: rustup toolchain install 1.96.0 --profile minimal
+      - uses: rust-lang/crates-io-auth-action@3268eb413133e2960fa4ae0e963ca76380c54cd9 # v1
+        id: auth
+      # The Rust job already built the packaged crate at this same commit.
+      - run: cargo +1.96.0 publish --locked --registry crates-io --no-verify
+        env:
+          CARGO_REGISTRY_TOKEN: ${{ steps.auth.outputs.token }}

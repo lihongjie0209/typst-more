@@ -171,3 +171,9 @@ scores.json 记录每页指标。差异图中红色为参考、蓝色为转换�
 ## 已知边界
 
 按正文文字及默认语言选择中西文排版参数，缺失字体时采用替代字体。分页及换行可能随字体变化。页面未指定尺寸时采用 Letter。支持版面相同的连续分节、首页和奇偶页页眉页脚，Portable 模式下奇偶分节按普通分页近似处理。尾注在文末另起一页，未覆盖分节重编号。简单制表位支持左对齐、居中、右对齐和点引导符。文字环绕、复杂图形、部分公式及复杂表格仍可能降级。旧版二进制 `.doc` 与加密文档暂不支持。
+
+## 发布
+
+将版本更新到 `Cargo.toml` 和 `Cargo.lock`，合入 `main` 后推送对应的 `v<版本号>` 标签。GitHub Actions 在 Rust、文档转换、打包和 Python 检查全部通过后核对标签与提交，再自动发布到 crates.io。普通分支推送、拉取请求和手动运行仅执行检查。
+
+仓库维护者需在 [crates.io 设置](https://crates.io/crates/typst-more/settings) 中一次性配置 Trusted Publishing，绑定 `lihongjie0209/typst-more`、工作流 `ci.yml` 和环境 `crates-io`。发布任务通过 GitHub OIDC 换取短期令牌。
