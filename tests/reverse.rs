@@ -708,11 +708,19 @@ fn docx_curves_use_one_drawing_per_diagram_with_fallback() {
                 assert!(bytes.len() > 100);
             } else {
                 let svg = String::from_utf8(bytes).unwrap();
-                roxmltree::Document::parse(&svg).unwrap();
+                let drawing = roxmltree::Document::parse(&svg).unwrap();
                 assert!(svg.contains("<path"));
                 if count == 0 {
                     assert!(svg.contains("stroke-dasharray"), "{svg}");
                 } else {
+                    let gradient = drawing
+                        .descendants()
+                        .find(|n| {
+                            n.tag_name().name() == "linearGradient"
+                                && n.has_attribute("gradientTransform")
+                        })
+                        .unwrap();
+                    assert_eq!(gradient.attribute("gradientUnits"), Some("userSpaceOnUse"));
                     assert!(
                         svg.contains("linearGradient")
                             && svg.contains("clipPath")

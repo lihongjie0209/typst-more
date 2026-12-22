@@ -1,6 +1,7 @@
 //! Anchored DrawingML pictures with an SVG extension on the PNG blip.
 use super::{Package, REL};
 use anyhow::Result;
+use std::collections::BTreeSet;
 use typst::layout::{FrameItem, Point};
 use typst::visualize::ImageKind;
 use typst_layout::Page;
@@ -69,8 +70,16 @@ impl Package {
     }
 }
 
-// Word renders CSS 8-digit hex colors as black. Use SVG 1.1 presentation
-// attributes without reserializing unrelated paths, text or embedded images.
+fn is_gradient(node: roxmltree::Node<'_, '_>) -> bool {
+    matches!(node.tag_name().name(), "linearGradient" | "radialGradient")
+        && matches!(
+            node.tag_name().namespace(),
+            None | Some("http://www.w3.org/2000/svg")
+        )
+}
+
+// Patch only the affected SVG attributes. Keep paths, transforms, stops and
+// embedded images intact, including the IDs that Typst shares across shapes.
 fn office_svg(data: Vec<u8>) -> Vec<u8> {
     let Ok(text) = std::str::from_utf8(&data) else {
         return data;
@@ -78,9 +87,32 @@ fn office_svg(data: Vec<u8>) -> Vec<u8> {
     let Ok(doc) = roxmltree::Document::parse(text) else {
         return data;
     };
+    // LibreOffice 24.2 resolves the referenced stops and coordinates but
+    // defaults to objectBoundingBox when the derived gradient omits its units.
+    // Index explicit user-space definitions first so forward references work.
+    let user_space: BTreeSet<_> = doc
+        .descendants()
+        .filter(|n| is_gradient(*n) && n.attribute("gradientUnits") == Some("userSpaceOnUse"))
+        .filter_map(|n| n.attribute("id"))
+        .collect();
     let mut result = String::new();
     let mut cursor = 0;
     for node in doc.descendants().filter(|n| n.is_element()) {
+        if is_gradient(node)
+            && !node.has_attribute("gradientUnits")
+            && let Some(id) = node
+                .attribute("href")
+                .or_else(|| node.attribute(("http://www.w3.org/1999/xlink", "href")))
+                .and_then(|href| href.strip_prefix('#'))
+            && user_space.contains(id)
+            && let Some(first) = node.attributes().next()
+        {
+            let start = first.range().start;
+            result.push_str(&text[cursor..start]);
+            result.push_str(r#"gradientUnits="userSpaceOnUse" "#);
+            cursor = start;
+        }
+        // Word renders CSS 8-digit hex colors as black. Use SVG 1.1 opacity.
         for attr in node.attributes() {
             let opacity = match attr.name() {
                 "fill" => "fill-opacity",
@@ -121,6 +153,52 @@ fn office_svg(data: Vec<u8>) -> Vec<u8> {
 #[cfg(test)]
 mod tests {
     use super::*;
+    #[test]
+    fn gradient_references_declare_user_space_without_changing_transforms_or_stops() {
+        let input = br##"<svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink">
+            <linearGradient id="scaled" gradientTransform="scale(280 76)" href="#linear" xlink:href="#linear"/>
+            <linearGradient id="linear" gradientUnits="userSpaceOnUse" x2="1">
+                <stop offset="0" stop-color="#12265a"/><stop offset="1" stop-color="#16b6a3"/>
+            </linearGradient>
+            <radialGradient id="radial" gradientUnits="userSpaceOnUse"/>
+            <radialGradient xlink:href="#radial" id="translated" gradientTransform="translate(3 4)"/>
+        </svg>"##;
+        let result = office_svg(input.to_vec());
+        let doc = roxmltree::Document::parse(std::str::from_utf8(&result).unwrap()).unwrap();
+        for (id, transform) in [
+            ("scaled", "scale(280 76)"),
+            ("translated", "translate(3 4)"),
+        ] {
+            let gradient = doc
+                .descendants()
+                .find(|n| n.attribute("id") == Some(id))
+                .unwrap();
+            assert_eq!(gradient.attribute("gradientUnits"), Some("userSpaceOnUse"));
+            assert_eq!(gradient.attribute("gradientTransform"), Some(transform));
+        }
+        assert_eq!(
+            doc.descendants()
+                .filter(|n| n.tag_name().name() == "stop")
+                .count(),
+            2
+        );
+        assert_eq!(office_svg(result.clone()), result);
+    }
+
+    #[test]
+    fn gradient_defaults_overrides_and_unrelated_links_are_untouched() {
+        let input = br##"<svg xmlns="http://www.w3.org/2000/svg">
+            <linearGradient id="base" gradientUnits="userSpaceOnUse"/>
+            <linearGradient id="default"/>
+            <linearGradient href="#base" gradientUnits="objectBoundingBox"/>
+            <linearGradient href="#default"/>
+            <linearGradient href="#missing"/>
+            <linearGradient href="other.svg#base"/>
+            <use href="#base"/>
+        </svg>"##;
+        assert_eq!(office_svg(input.to_vec()), input);
+    }
+
     #[test]
     fn word_uses_svg11_opacity_for_translucent_colors() {
         let input = br##"<svg><path fill="#00880088" stroke="#ffffff80"/><stop stop-color="#00000000"/><path fill="#ff0000"/></svg>"##;
