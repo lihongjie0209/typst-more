@@ -1,0 +1,491 @@
+{
+  "m-comments": {
+    "compiled": true,
+    "passed": true,
+    "diagnostics": [],
+    "pages": [
+      "第 1 页 通过，纸张 (595.303937, 841.889764) / (595.3, 841.9)，图片 0 / 0，缺字 0，多字 0，顺序相似度 100.00%，1 个唯一词偏移中位数 3.39 pt，最大 3.39 pt（Ouch.）"
+    ]
+  },
+  "m-embedded-style-map": {
+    "compiled": true,
+    "passed": true,
+    "diagnostics": [],
+    "pages": [
+      "第 1 页 通过，纸张 (595.303937, 841.889764) / (595.3, 841.9)，图片 0 / 0，缺字 0，多字 0，顺序相似度 100.00%，4 个唯一词偏移中位数 3.46 pt，最大 3.47 pt（on）"
+    ]
+  },
+  "m-empty": {
+    "compiled": true,
+    "passed": true,
+    "diagnostics": [],
+    "pages": [
+      "第 1 页 通过，纸张 (595.303937, 841.889764) / (595.3, 841.9)，图片 0 / 0，缺字 0，多字 0，顺序相似度 100.00%，0 个唯一词偏移中位数 inf pt，最大 inf pt（无匹配）"
+    ]
+  },
+  "m-endnotes": {
+    "compiled": true,
+    "passed": true,
+    "diagnostics": [],
+    "pages": [
+      "第 1 页 通过，纸张 (595.303937, 841.889764) / (595.3, 841.9)，图片 0 / 0，缺字 0，多字 0，顺序相似度 100.00%，4 个唯一词偏移中位数 2.78 pt，最大 3.37 pt（.）",
+      "第 2 页 通过，纸张 (595.303937, 841.889764) / (595.3, 841.9)，图片 0 / 0，缺字 0，多字 0，顺序相似度 100.00%，5 个唯一词偏移中位数 5.02 pt，最大 5.88 pt（bar.）"
+    ]
+  },
+  "m-footnote-hyperlink": {
+    "compiled": true,
+    "passed": true,
+    "diagnostics": [],
+    "pages": [
+      "第 1 页 通过，纸张 (595.303937, 841.889764) / (595.3, 841.9)，图片 0 / 0，缺字 0，多字 0，顺序相似度 100.00%，1 个唯一词偏移中位数 10.93 pt，最大 10.93 pt（Example）"
+    ]
+  },
+  "m-footnotes": {
+    "compiled": true,
+    "passed": true,
+    "diagnostics": [],
+    "pages": [
+      "第 1 页 通过，纸张 (595.303937, 841.889764) / (595.3, 841.9)，图片 0 / 0，缺字 0，多字 0，顺序相似度 100.00%，9 个唯一词偏移中位数 10.58 pt，最大 10.96 pt（Fin.）"
+    ]
+  },
+  "m-simple-list": {
+    "compiled": true,
+    "passed": false,
+    "diagnostics": [],
+    "pages": [
+      "第 1 页 未通过，纸张 (595.303937, 841.889764) / (595.3, 841.9)，图片 0 / 0，缺字 2，多字 2，顺序相似度 84.62%，2 个唯一词偏移中位数 12.42 pt，最大 12.49 pt（Banana）",
+      "  Reference  AppleBanana",
+      "  Typst •Apple•Banana"
+    ]
+  },
+  "m-single-paragraph": {
+    "compiled": true,
+    "passed": true,
+    "diagnostics": [],
+    "pages": [
+      "第 1 页 通过，纸张 (595.303937, 841.889764) / (595.3, 841.9)，图片 0 / 0，缺字 0，多字 0，顺序相似度 100.00%，4 个唯一词偏移中位数 3.46 pt，最大 3.47 pt（on）"
+    ]
+  },
+  "m-strict-format": {
+    "compiled": true,
+    "passed": true,
+    "diagnostics": [],
+    "pages": [
+      "第 1 页 通过，纸张 (595.303937, 841.889764) / (595.2756, 841.8898)，图片 0 / 0，缺字 0，多字 0，顺序相似度 100.00%，1 个唯一词偏移中位数 1.67 pt，最大 1.67 pt（Test）"
+    ]
+  },
+  "m-strikethrough": {
+    "compiled": true,
+    "passed": true,
+    "diagnostics": [],
+    "pages": [
+      "第 1 页 通过，纸张 (595.303937, 841.889764) / (595.3, 841.9)，图片 0 / 0，缺字 0，多字 0，顺序相似度 100.00%，5 个唯一词偏移中位数 3.89 pt，最大 3.91 pt（Sold）"
+    ]
+  },
+  "m-tables": {
+    "compiled": true,
+    "passed": true,
+    "diagnostics": [],
+    "pages": [
+      "第 1 页 通过，纸张 (595.303937, 841.889764) / (595.3, 841.9)，图片 0 / 0，缺字 0，多字 0，顺序相似度 100.00%，2 个唯一词偏移中位数 5.67 pt，最大 7.96 pt（Below）"
+    ]
+  },
+  "m-text-box": {
+    "compiled": true,
+    "passed": true,
+    "diagnostics": [
+      "浮动图片按正文锚点定位，环绕与层叠效果可能有差异"
+    ],
+    "pages": [
+      "第 1 页 通过，纸张 (595.303937, 841.889764) / (595.3, 841.9)，图片 0 / 0，缺字 0，多字 0，顺序相似度 100.00%，2 个唯一词偏移中位数 7.73 pt，最大 7.73 pt（Datum）"
+    ]
+  },
+  "m-tiny-picture-target-base-relative": {
+    "compiled": true,
+    "passed": true,
+    "diagnostics": [],
+    "pages": [
+      "第 1 页 通过，纸张 (595.303937, 841.889764) / (595.3, 841.9)，图片 1 / 1，缺字 0，多字 0，顺序相似度 100.00%，0 个唯一词偏移中位数 inf pt，最大 inf pt（无匹配）"
+    ]
+  },
+  "m-tiny-picture": {
+    "compiled": true,
+    "passed": true,
+    "diagnostics": [],
+    "pages": [
+      "第 1 页 通过，纸张 (595.303937, 841.889764) / (595.3, 841.9)，图片 1 / 1，缺字 0，多字 0，顺序相似度 100.00%，0 个唯一词偏移中位数 inf pt，最大 inf pt（无匹配）"
+    ]
+  },
+  "m-underline": {
+    "compiled": true,
+    "passed": true,
+    "diagnostics": [],
+    "pages": [
+      "第 1 页 通过，纸张 (595.303937, 841.889764) / (595.3, 841.9)，图片 0 / 0，缺字 0，多字 0，顺序相似度 100.00%，3 个唯一词偏移中位数 3.39 pt，最大 3.39 pt（The）"
+    ]
+  },
+  "m-utf8-bom": {
+    "compiled": true,
+    "passed": true,
+    "diagnostics": [],
+    "pages": [
+      "第 1 页 通过，纸张 (612.0, 792.0) / (612.0, 792.0)，图片 0 / 0，缺字 0，多字 0，顺序相似度 100.00%，7 个唯一词偏移中位数 2.43 pt，最大 2.43 pt（mark.）"
+    ]
+  },
+  "p-blk-containing-table": {
+    "compiled": true,
+    "passed": true,
+    "diagnostics": [],
+    "pages": [
+      "第 1 页 通过，纸张 (612.0, 792.0) / (612.0, 792.0)，图片 0 / 0，缺字 0，多字 0，顺序相似度 100.00%，0 个唯一词偏移中位数 inf pt，最大 inf pt（无匹配）"
+    ]
+  },
+  "p-blk-paras-and-tables": {
+    "compiled": true,
+    "passed": true,
+    "diagnostics": [],
+    "pages": [
+      "第 1 页 通过，纸张 (612.0, 792.0) / (612.0, 792.0)，图片 0 / 0，缺字 0，多字 0，顺序相似度 100.00%，22 个唯一词偏移中位数 6.19 pt，最大 14.04 pt（Table）"
+    ]
+  },
+  "p-comments-rich-para": {
+    "compiled": true,
+    "passed": true,
+    "diagnostics": [],
+    "pages": [
+      "第 1 页 通过，纸张 (612.0, 792.0) / (612.0, 792.0)，图片 0 / 0，缺字 0，多字 0，顺序相似度 100.00%，7 个唯一词偏移中位数 1.58 pt，最大 4.79 pt（7）"
+    ]
+  },
+  "p-doc-access-sections": {
+    "compiled": true,
+    "passed": true,
+    "diagnostics": [],
+    "pages": [
+      "第 1 页 通过，纸张 (612.0, 792.0) / (612.0, 792.0)，图片 0 / 0，缺字 0，多字 0，顺序相似度 100.00%，5 个唯一词偏移中位数 0.78 pt，最大 0.78 pt（three）"
+    ]
+  },
+  "p-doc-add-section": {
+    "compiled": true,
+    "passed": true,
+    "diagnostics": [],
+    "pages": [
+      "第 1 页 通过，纸张 (612.0, 792.0) / (612.0, 792.0)，图片 0 / 0，缺字 0，多字 0，顺序相似度 100.00%，5 个唯一词偏移中位数 0.10 pt，最大 4.90 pt（Footer）",
+      "第 2 页 通过，纸张 (612.0, 792.0) / (612.0, 792.0)，图片 0 / 0，缺字 0，多字 0，顺序相似度 100.00%，4 个唯一词偏移中位数 0.33 pt，最大 4.90 pt（Footer）",
+      "第 3 页 通过，纸张 (612.0, 792.0) / (612.0, 792.0)，图片 0 / 0，缺字 0，多字 0，顺序相似度 100.00%，4 个唯一词偏移中位数 0.32 pt，最大 4.90 pt（Footer）"
+    ]
+  },
+  "p-doc-coreprops": {
+    "compiled": true,
+    "passed": true,
+    "diagnostics": [],
+    "pages": [
+      "第 1 页 通过，纸张 (612.0, 792.0) / (612.0, 792.0)，图片 0 / 0，缺字 0，多字 0，顺序相似度 100.00%，0 个唯一词偏移中位数 inf pt，最大 inf pt（无匹配）"
+    ]
+  },
+  "p-doc-default": {
+    "compiled": true,
+    "passed": true,
+    "diagnostics": [],
+    "pages": [
+      "第 1 页 通过，纸张 (612.0, 792.0) / (612.0, 792.0)，图片 0 / 0，缺字 0，多字 0，顺序相似度 100.00%，0 个唯一词偏移中位数 inf pt，最大 inf pt（无匹配）"
+    ]
+  },
+  "p-doc-no-coreprops": {
+    "compiled": true,
+    "passed": true,
+    "diagnostics": [],
+    "pages": [
+      "第 1 页 通过，纸张 (612.0, 792.0) / (612.0, 792.0)，图片 0 / 0，缺字 0，多字 0，顺序相似度 100.00%，0 个唯一词偏移中位数 inf pt，最大 inf pt（无匹配）"
+    ]
+  },
+  "p-doc-odd-even-hdrs": {
+    "compiled": true,
+    "passed": true,
+    "diagnostics": [],
+    "pages": [
+      "第 1 页 通过，纸张 (612.0, 792.0) / (612.0, 792.0)，图片 0 / 0，缺字 0，多字 0，顺序相似度 100.00%，5 个唯一词偏移中位数 0.10 pt，最大 0.95 pt（Page.）",
+      "第 2 页 通过，纸张 (612.0, 792.0) / (612.0, 792.0)，图片 0 / 0，缺字 0，多字 0，顺序相似度 100.00%，5 个唯一词偏移中位数 0.06 pt，最大 0.10 pt（Second）"
+    ]
+  },
+  "p-doc-word-default-blank": {
+    "compiled": true,
+    "passed": true,
+    "diagnostics": [],
+    "pages": [
+      "第 1 页 通过，纸张 (612.0, 792.0) / (612.0, 792.0)，图片 0 / 0，缺字 0，多字 0，顺序相似度 100.00%，0 个唯一词偏移中位数 inf pt，最大 inf pt（无匹配）"
+    ]
+  },
+  "p-fnt-color": {
+    "compiled": true,
+    "passed": true,
+    "diagnostics": [],
+    "pages": [
+      "第 1 页 通过，纸张 (612.0, 792.0) / (612.0, 792.0)，图片 0 / 0，缺字 0，多字 0，顺序相似度 100.00%，4 个唯一词偏移中位数 1.40 pt，最大 2.80 pt（RGB）"
+    ]
+  },
+  "p-hdr-header-footer": {
+    "compiled": true,
+    "passed": true,
+    "diagnostics": [],
+    "pages": [
+      "第 1 页 通过，纸张 (612.0, 792.0) / (612.0, 792.0)，图片 0 / 0，缺字 0，多字 0，顺序相似度 100.00%，6 个唯一词偏移中位数 0.08 pt，最大 4.91 pt（1）",
+      "第 2 页 通过，纸张 (612.0, 792.0) / (612.0, 792.0)，图片 0 / 0，缺字 0，多字 0，顺序相似度 100.00%，9 个唯一词偏移中位数 0.06 pt，最大 4.91 pt（1）"
+    ]
+  },
+  "p-num-having-numbering-part": {
+    "compiled": true,
+    "passed": true,
+    "diagnostics": [],
+    "pages": [
+      "第 1 页 通过，纸张 (612.0, 792.0) / (612.0, 792.0)，图片 0 / 0，缺字 0，多字 0，顺序相似度 100.00%，6 个唯一词偏移中位数 1.08 pt，最大 1.16 pt（having）"
+    ]
+  },
+  "p-par-alignment": {
+    "compiled": true,
+    "passed": true,
+    "diagnostics": [],
+    "pages": [
+      "第 1 页 通过，纸张 (612.0, 792.0) / (612.0, 792.0)，图片 0 / 0，缺字 0，多字 0，顺序相似度 100.00%，7 个唯一词偏移中位数 1.58 pt，最大 3.12 pt（Right）"
+    ]
+  },
+  "p-par-hlink-frags": {
+    "compiled": true,
+    "passed": true,
+    "diagnostics": [],
+    "pages": [
+      "第 1 页 通过，纸张 (612.0, 792.0) / (612.0, 792.0)，图片 0 / 0，缺字 0，多字 0，顺序相似度 100.00%，20 个唯一词偏移中位数 2.01 pt，最大 3.17 pt（Nine.）"
+    ]
+  },
+  "p-par-hyperlinks": {
+    "compiled": true,
+    "passed": true,
+    "diagnostics": [],
+    "pages": [
+      "第 1 页 通过，纸张 (612.0, 792.0) / (612.0, 792.0)，图片 0 / 0，缺字 0，多字 0，顺序相似度 100.00%，14 个唯一词偏移中位数 0.78 pt，最大 0.79 pt（second）"
+    ]
+  },
+  "p-par-known-paragraphs": {
+    "compiled": true,
+    "passed": true,
+    "diagnostics": [],
+    "pages": [
+      "第 1 页 通过，纸张 (612.0, 792.0) / (612.0, 792.0)，图片 0 / 0，缺字 0，多字 0，顺序相似度 100.00%，4 个唯一词偏移中位数 4.12 pt，最大 4.37 pt（Paragraph）"
+    ]
+  },
+  "p-par-known-styles": {
+    "compiled": true,
+    "passed": true,
+    "diagnostics": [],
+    "pages": [
+      "第 1 页 通过，纸张 (612.0, 792.0) / (612.0, 792.0)，图片 0 / 0，缺字 0，多字 0，顺序相似度 100.00%，7 个唯一词偏移中位数 4.80 pt，最大 5.21 pt（1）"
+    ]
+  },
+  "p-par-rendered-page-breaks": {
+    "compiled": true,
+    "passed": true,
+    "diagnostics": [],
+    "pages": [
+      "第 1 页 通过，纸张 (612.0, 792.0) / (612.0, 792.0)，图片 0 / 0，缺字 0，多字 0，顺序相似度 100.00%，17 个唯一词偏移中位数 1.18 pt，最大 1.65 pt（page>><<breaks>><<in）"
+    ]
+  },
+  "p-run-char-style": {
+    "compiled": true,
+    "passed": true,
+    "diagnostics": [],
+    "pages": [
+      "第 1 页 通过，纸张 (612.0, 792.0) / (612.0, 792.0)，图片 0 / 0，缺字 0，多字 0，顺序相似度 100.00%，7 个唯一词偏移中位数 0.12 pt，最大 0.42 pt（Last）"
+    ]
+  },
+  "p-run-enumerated-props": {
+    "compiled": true,
+    "passed": true,
+    "diagnostics": [],
+    "pages": [
+      "第 1 页 通过，纸张 (612.0, 792.0) / (612.0, 792.0)，图片 0 / 0，缺字 0，多字 0，顺序相似度 100.00%，5 个唯一词偏移中位数 0.06 pt，最大 0.10 pt（Inherited）"
+    ]
+  },
+  "p-sct-first-page-hdrftr": {
+    "compiled": true,
+    "passed": false,
+    "diagnostics": [],
+    "pages": [
+      "第 1 页 通过，纸张 (612.0, 792.0) / (612.0, 792.0)，图片 0 / 0，缺字 0，多字 0，顺序相似度 100.00%，6 个唯一词偏移中位数 0.08 pt，最大 0.95 pt（page.）",
+      "第 2 页 通过，纸张 (612.0, 792.0) / (612.0, 792.0)，图片 0 / 0，缺字 0，多字 0，顺序相似度 100.00%，7 个唯一词偏移中位数 0.05 pt，最大 0.10 pt（Second）",
+      "第 3 页 通过，纸张 (612.0, 792.0) / (612.0, 792.0)，图片 0 / 0，缺字 0，多字 0，顺序相似度 100.00%，7 个唯一词偏移中位数 0.10 pt，最大 0.26 pt（(odd)）",
+      "第 4 页 未通过，纸张 (612.0, 792.0) / (612.0, 792.0)，图片 0 / 0，缺字 12，多字 11，顺序相似度 67.26%，5 个唯一词偏移中位数 1.90 pt，最大 76.02 pt（Header）",
+      "  Reference  Default(odd,primary)HeaderPage4,FirstPageofsecondsection.",
+      "  Typst FirstPageHeader(section2)Page4,FirstPageofsecondsection.",
+      "第 5 页 通过，纸张 (612.0, 792.0) / (612.0, 792.0)，图片 0 / 0，缺字 0，多字 0，顺序相似度 100.00%，4 个唯一词偏移中位数 0.05 pt，最大 0.10 pt（Default）",
+      "第 6 页 通过，纸张 (612.0, 792.0) / (612.0, 792.0)，图片 0 / 0，缺字 0，多字 0，顺序相似度 100.00%，11 个唯一词偏移中位数 0.58 pt，最大 0.74 pt（page）"
+    ]
+  },
+  "p-sct-inner-content": {
+    "compiled": true,
+    "passed": true,
+    "diagnostics": [],
+    "pages": [
+      "第 1 页 通过，纸张 (612.0, 792.0) / (612.0, 792.0)，图片 0 / 0，缺字 0，多字 0，顺序相似度 100.00%，3 个唯一词偏移中位数 4.00 pt，最大 6.19 pt（T2）",
+      "第 2 页 通过，纸张 (612.0, 792.0) / (612.0, 792.0)，图片 0 / 0，缺字 0，多字 0，顺序相似度 100.00%，3 个唯一词偏移中位数 4.58 pt，最大 6.05 pt（T4）",
+      "第 3 页 通过，纸张 (612.0, 792.0) / (612.0, 792.0)，图片 0 / 0，缺字 0，多字 0，顺序相似度 100.00%，3 个唯一词偏移中位数 0.40 pt，最大 0.79 pt（P9）"
+    ]
+  },
+  "p-sct-section-props": {
+    "compiled": true,
+    "passed": true,
+    "diagnostics": [
+      "奇偶分节按普通分页处理",
+      "奇偶分节按普通分页处理"
+    ],
+    "pages": [
+      "第 1 页 通过，纸张 (792.0, 612.0) / (792.0, 612.0)，图片 0 / 0，缺字 0，多字 0，顺序相似度 100.00%，3 个唯一词偏移中位数 0.06 pt，最大 0.10 pt（Section）",
+      "第 2 页 通过，纸张 (612.0, 792.0) / (612.0, 792.0)，图片 0 / 0，缺字 0，多字 0，顺序相似度 100.00%，3 个唯一词偏移中位数 0.06 pt，最大 0.10 pt（Section）",
+      "第 3 页 通过，纸张 (612.0, 792.0) / (612.0, 792.0)，图片 0 / 0，缺字 0，多字 0，顺序相似度 100.00%，3 个唯一词偏移中位数 0.06 pt，最大 0.10 pt（Section）",
+      "第 4 页 通过，纸张 (612.0, 792.0) / (612.0, 792.0)，图片 0 / 0，缺字 0，多字 0，顺序相似度 100.00%，3 个唯一词偏移中位数 0.06 pt，最大 0.10 pt（Section）",
+      "第 5 页 通过，纸张 (612.0, 792.0) / (612.0, 792.0)，图片 0 / 0，缺字 0，多字 0，顺序相似度 100.00%，3 个唯一词偏移中位数 0.06 pt，最大 0.10 pt（Section）"
+    ]
+  },
+  "p-set-no-settings-part": {
+    "compiled": true,
+    "passed": true,
+    "diagnostics": [],
+    "pages": [
+      "第 1 页 通过，纸张 (612.0, 792.0) / (612.0, 792.0)，图片 0 / 0，缺字 0，多字 0，顺序相似度 100.00%，0 个唯一词偏移中位数 inf pt，最大 inf pt（无匹配）"
+    ]
+  },
+  "p-shp-inline-shape-access": {
+    "compiled": true,
+    "passed": false,
+    "diagnostics": [
+      "无法还原绘图或图片，已插入占位符",
+      "SmartArt 仅保留节点文字",
+      "图表按缓存数据转为可编辑表格"
+    ],
+    "pages": [
+      "第 1 页 未通过，纸张 (612.0, 792.0) / (612.0, 792.0)，图片 7 / 2，缺字 1，多字 37，顺序相似度 32.95%，3 个唯一词偏移中位数 131.78 pt，最大 181.51 pt（baz）",
+      "  Reference  foobarbaz642Series10Series21234Series3oryoryoryoryggggateateateateCCCC",
+      "  Typst 【图片】foobarbazSeries1Series2Series3Category14.32.42.0Category22.54.42.0Category33.51.83.0Category44.52.85.0"
+    ]
+  },
+  "p-sty-behav-props": {
+    "compiled": true,
+    "passed": true,
+    "diagnostics": [],
+    "pages": [
+      "第 1 页 通过，纸张 (612.0, 792.0) / (612.0, 792.0)，图片 0 / 0，缺字 0，多字 0，顺序相似度 100.00%，0 个唯一词偏移中位数 inf pt，最大 inf pt（无匹配）"
+    ]
+  },
+  "p-sty-having-no-styles-part": {
+    "compiled": true,
+    "passed": true,
+    "diagnostics": [],
+    "pages": [
+      "第 1 页 通过，纸张 (612.0, 792.0) / (612.0, 792.0)，图片 0 / 0，缺字 0，多字 0，顺序相似度 100.00%，0 个唯一词偏移中位数 inf pt，最大 inf pt（无匹配）"
+    ]
+  },
+  "p-sty-having-styles-part": {
+    "compiled": true,
+    "passed": true,
+    "diagnostics": [],
+    "pages": [
+      "第 1 页 通过，纸张 (612.0, 792.0) / (612.0, 792.0)，图片 0 / 0，缺字 0，多字 0，顺序相似度 100.00%，0 个唯一词偏移中位数 inf pt，最大 inf pt（无匹配）"
+    ]
+  },
+  "p-sty-known-styles": {
+    "compiled": true,
+    "passed": true,
+    "diagnostics": [],
+    "pages": [
+      "第 1 页 通过，纸张 (612.0, 792.0) / (612.0, 792.0)，图片 0 / 0，缺字 0，多字 0，顺序相似度 100.00%，2 个唯一词偏移中位数 0.09 pt，最大 0.10 pt（Normal）",
+      "第 2 页 通过，纸张 (612.0, 792.0) / (612.0, 792.0)，图片 0 / 0，缺字 0，多字 0，顺序相似度 100.00%，2 个唯一词偏移中位数 9.38 pt，最大 10.82 pt（Citation）"
+    ]
+  },
+  "p-tab-stops": {
+    "compiled": true,
+    "passed": true,
+    "diagnostics": [],
+    "pages": [
+      "第 1 页 通过，纸张 (612.0, 792.0) / (612.0, 792.0)，图片 0 / 0，缺字 0，多字 0，顺序相似度 100.00%，8 个唯一词偏移中位数 3.82 pt，最大 4.25 pt（0.5）"
+    ]
+  },
+  "p-tbl-2x2-table": {
+    "compiled": true,
+    "passed": true,
+    "diagnostics": [],
+    "pages": [
+      "第 1 页 通过，纸张 (612.0, 792.0) / (612.0, 792.0)，图片 0 / 0，缺字 0，多字 0，顺序相似度 100.00%，0 个唯一词偏移中位数 inf pt，最大 inf pt（无匹配）"
+    ]
+  },
+  "p-tbl-cell-access": {
+    "compiled": true,
+    "passed": false,
+    "diagnostics": [],
+    "pages": [
+      "第 1 页 未通过，纸张 (612.0, 792.0) / (612.0, 792.0)，图片 0 / 0，缺字 0，多字 0，顺序相似度 100.00%，0 个唯一词偏移中位数 inf pt，最大 inf pt（无匹配）"
+    ]
+  },
+  "p-tbl-cell-props": {
+    "compiled": true,
+    "passed": true,
+    "diagnostics": [],
+    "pages": [
+      "第 1 页 通过，纸张 (612.0, 792.0) / (612.0, 792.0)，图片 0 / 0，缺字 0，多字 0，顺序相似度 100.00%，14 个唯一词偏移中位数 2.31 pt，最大 2.39 pt（d）"
+    ]
+  },
+  "p-tbl-col-props": {
+    "compiled": true,
+    "passed": true,
+    "diagnostics": [],
+    "pages": [
+      "第 1 页 通过，纸张 (612.0, 792.0) / (612.0, 792.0)，图片 0 / 0，缺字 0，多字 0，顺序相似度 100.00%，0 个唯一词偏移中位数 inf pt，最大 inf pt（无匹配）"
+    ]
+  },
+  "p-tbl-having-applied-style": {
+    "compiled": true,
+    "passed": false,
+    "diagnostics": [],
+    "pages": [
+      "第 1 页 未通过，纸张 (612.0, 792.0) / (612.0, 792.0)，图片 0 / 0，缺字 0，多字 0，顺序相似度 100.00%，0 个唯一词偏移中位数 inf pt，最大 inf pt（无匹配）"
+    ]
+  },
+  "p-tbl-having-tables": {
+    "compiled": true,
+    "passed": true,
+    "diagnostics": [],
+    "pages": [
+      "第 1 页 通过，纸张 (612.0, 792.0) / (612.0, 792.0)，图片 0 / 0，缺字 0，多字 0，顺序相似度 100.00%，0 个唯一词偏移中位数 inf pt，最大 inf pt（无匹配）"
+    ]
+  },
+  "p-tbl-on-off-props": {
+    "compiled": true,
+    "passed": true,
+    "diagnostics": [],
+    "pages": [
+      "第 1 页 通过，纸张 (612.0, 792.0) / (612.0, 792.0)，图片 0 / 0，缺字 0，多字 0，顺序相似度 100.00%，0 个唯一词偏移中位数 inf pt，最大 inf pt（无匹配）"
+    ]
+  },
+  "p-tbl-props": {
+    "compiled": true,
+    "passed": true,
+    "diagnostics": [],
+    "pages": [
+      "第 1 页 通过，纸张 (612.0, 792.0) / (612.0, 792.0)，图片 0 / 0，缺字 0，多字 0，顺序相似度 100.00%，0 个唯一词偏移中位数 inf pt，最大 inf pt（无匹配）",
+      "第 2 页 通过，纸张 (612.0, 792.0) / (612.0, 792.0)，图片 0 / 0，缺字 0，多字 0，顺序相似度 100.00%，1 个唯一词偏移中位数 14.76 pt，最大 14.76 pt（j）"
+    ]
+  },
+  "p-txt-font-highlight-color": {
+    "compiled": true,
+    "passed": true,
+    "diagnostics": [],
+    "pages": [
+      "第 1 页 通过，纸张 (612.0, 792.0) / (612.0, 792.0)，图片 0 / 0，缺字 0，多字 0，顺序相似度 100.00%，4 个唯一词偏移中位数 3.61 pt，最大 4.25 pt（Bright）"
+    ]
+  },
+  "p-txt-font-props": {
+    "compiled": true,
+    "passed": true,
+    "diagnostics": [],
+    "pages": [
+      "第 1 页 通过，纸张 (612.0, 792.0) / (612.0, 792.0)，图片 0 / 0，缺字 0，多字 0，顺序相似度 100.00%，15 个唯一词偏移中位数 6.43 pt，最大 26.10 pt（Size’）"
+    ]
+  }
+}

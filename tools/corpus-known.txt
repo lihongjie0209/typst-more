@@ -1,0 +1,5 @@
+m-simple-list
+p-sct-first-page-hdrftr
+p-shp-inline-shape-access
+p-tbl-cell-access
+p-tbl-having-applied-style
